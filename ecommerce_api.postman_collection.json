@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "E-Commerce API",
+    "_postman_id": "ecommerce-api-collection",
+    "description": "Flask E-Commerce API — Users, Products, Orders",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET All Users",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/users", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users"] }
+          }
+        },
+        {
+          "name": "GET User by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/users/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users", "1"] }
+          }
+        },
+        {
+          "name": "POST Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"address\": \"123 Main St, Nashville TN\",\n  \"email\": \"jane@example.com\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/users", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users"] }
+          }
+        },
+        {
+          "name": "PUT Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"456 New Ave, Nashville TN\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/users/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users", "1"] }
+          }
+        },
+        {
+          "name": "DELETE User",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:5000/users/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["users", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET All Products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/products", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["products"] }
+          }
+        },
+        {
+          "name": "GET Product by ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/products/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "POST Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_name\": \"Wireless Headphones\",\n  \"price\": 49.99\n}"
+            },
+            "url": { "raw": "http://localhost:5000/products", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["products"] }
+          }
+        },
+        {
+          "name": "PUT Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 39.99\n}"
+            },
+            "url": { "raw": "http://localhost:5000/products/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["products", "1"] }
+          }
+        },
+        {
+          "name": "DELETE Product",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:5000/products/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["products", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "POST Create Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"order_date\": \"2025-06-01T12:00:00\"\n}"
+            },
+            "url": { "raw": "http://localhost:5000/orders", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["orders"] }
+          }
+        },
+        {
+          "name": "PUT Add Product to Order",
+          "request": {
+            "method": "PUT",
+            "url": { "raw": "http://localhost:5000/orders/1/add_product/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["orders", "1", "add_product", "1"] }
+          }
+        },
+        {
+          "name": "DELETE Remove Product from Order",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "http://localhost:5000/orders/1/remove_product/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["orders", "1", "remove_product", "1"] }
+          }
+        },
+        {
+          "name": "GET Orders by User",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/orders/user/1", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["orders", "user", "1"] }
+          }
+        },
+        {
+          "name": "GET Products in Order",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:5000/orders/1/products", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["orders", "1", "products"] }
+          }
+        }
+      ]
+    }
+  ]
+}
